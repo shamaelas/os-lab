@@ -120,3 +120,9 @@ sys_time(void)
   uint64 hi = *(volatile uint32 *)(RTC0 + 0x04);
   return ((hi << 32) | lo) / 1000000000ULL;
 }
+// Lab 3: return the number of processes.
+uint64
+sys_getprocs(void)
+{
+  return nproc();
+}

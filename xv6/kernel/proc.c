@@ -704,15 +704,27 @@ procdump(void)
 
 // Lab 3: return the number of processes that exist, that is, the
 // entries of the process table whose state is not UNUSED.
+
 int
 nproc(void)
 {
-  int n = 0;
+  struct proc *p;
+  int count = 0;
+
+  for (p = proc; p < &proc[NPROC]; p++) {
+    acquire(&p->lock);
+
+    if (p->state != UNUSED)
+      count++;
+
+    release(&p->lock);
+  }
+
+  return count;
+}
 
   // TODO: loop over the process table, as procdump() above does, and
   // count the processes whose state is not UNUSED. Hold p->lock while
   // you look at p->state: acquire(&p->lock) before, release(&p->lock)
   // after.
 
-  return n;
-}
