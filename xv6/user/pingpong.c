@@ -51,12 +51,12 @@ main(int argc, char *argv[])
     int x = 0;
 
     // TODO 1: read the number from the parent into x.
-
+read(p2c[0], &x, sizeof(x));
     printf("%d: received ping %d\n", getpid(), x);
     x = x + 1;
 
     // TODO 2: write x back to the parent.
-
+write(c2p[1], &x, sizeof(x));
     exit(0);
   }
 
@@ -66,9 +66,9 @@ main(int argc, char *argv[])
   int y = 0;
 
   // TODO 3: write n to the child.
-
+write(p2c[1], &n, sizeof(n));
   // TODO 4: read the child's answer into y.
-
+read(c2p[0], &y, sizeof(y));
   wait(0);
   printf("%d: received pong %d\n", getpid(), y);
   exit(0);
